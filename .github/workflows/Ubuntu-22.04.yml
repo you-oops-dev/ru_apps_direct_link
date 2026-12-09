@@ -61,15 +61,15 @@ jobs:
 #       echo ""
 #       dig google.com A
 
-    - name: Test DNS my HOME domain and check port proxy (available host)
-      env:
-        HOME_DOMAIN: ${{ secrets.DOMAIN_MY_HOME }}
-      run: |
-       set -e
-       nslookup -type=A ${HOME_DOMAIN} &>/dev/null
-       echo ""
-       dig ${HOME_DOMAIN} A +short &>/dev/null
-       nc -z -v ${HOME_DOMAIN} 8365 &>/dev/null
+#    - name: Test DNS my HOME domain and check port proxy (available host)
+#      env:
+#        HOME_DOMAIN: ${{ secrets.DOMAIN_MY_HOME }}
+#      run: |
+#       set -e
+#       nslookup -type=A ${HOME_DOMAIN} &>/dev/null
+#       echo ""
+#       dig ${HOME_DOMAIN} A +short &>/dev/null
+#       nc -z -v ${HOME_DOMAIN} 8365 &>/dev/null
 
     - name: Gettings certificate and SSH-key from private repository
       env:
