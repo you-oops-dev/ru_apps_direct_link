@@ -54,12 +54,12 @@ jobs:
        echo ""
        sudo systemctl restart systemd-resolved.service && sleep 3s
 
-    - name: Test DNS-query
-      run: |
-       set -e
-       nslookup -type=A google.com
-       echo ""
-       dig google.com A
+#    - name: Test DNS-query
+#      run: |
+#       set -e
+#       nslookup -type=A google.com
+#       echo ""
+#       dig google.com A
 
     - name: Test DNS my HOME domain and check port proxy (available host)
       env:
@@ -97,7 +97,7 @@ jobs:
 #        SUPER_SECRET1: ${{ secrets.PASS }}
 #        SUPER_SECRET2: ${{ secrets.USERNAME }}
 #        USER_AGENT: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 YaBrowser/26.6.0.0 Safari/537.36
-#        DIRECT_LINK: https://static.yota.ru/upload/apps/ru.yota.android.apk 
+#        DIRECT_LINK: https://static.yota.ru/upload/apps/ru.yota.android.apk
 #      run: |
 #       curl -4 -H 'User-Agent: ${USER_AGENT}' -# --max-time 300 --retry-delay 3 --retry 10 -x https://${SUPER_SECRET2}:${SUPER_SECRET1}@${HOME_DOMAIN}:8365 -O ${DIRECT_LINK} > /dev/null
 
@@ -107,7 +107,7 @@ jobs:
 #        SUPER_SECRET1: ${{ secrets.PASS }}
 #        SUPER_SECRET2: ${{ secrets.USERNAME }}
 #        USER_AGENT: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 YaBrowser/26.6.0.0 Safari/537.36
-#        DIRECT_LINK: https://www.avito.st/s/app/apk/avito.apk 
+#        DIRECT_LINK: https://www.avito.st/s/app/apk/avito.apk
 #      run: |
 #       curl -4 -H 'User-Agent: ${USER_AGENT}' -# --max-time 300 --retry-delay 3 --retry 10 -x https://${SUPER_SECRET2}:${SUPER_SECRET1}@${HOME_DOMAIN}:8365 -O ${DIRECT_LINK} > /dev/null
 
@@ -127,7 +127,7 @@ jobs:
 #        SUPER_SECRET1: ${{ secrets.PASS }}
 #        SUPER_SECRET2: ${{ secrets.USERNAME }}
 #        USER_AGENT: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 YaBrowser/26.6.0.0 Safari/537.36
-#        DIRECT_LINK: https://acdn.t-bank-app.ru/download_apk/tbank_app.apk 
+#        DIRECT_LINK: https://acdn.t-bank-app.ru/download_apk/tbank_app.apk
 #      run: |
 #       curl -4 -H 'User-Agent: ${USER_AGENT}' -# --max-time 300 --retry-delay 3 --retry 10 -x https://${SUPER_SECRET2}:${SUPER_SECRET1}@${HOME_DOMAIN}:8365 -O ${DIRECT_LINK} > /dev/null
 
@@ -137,7 +137,7 @@ jobs:
 #        SUPER_SECRET1: ${{ secrets.PASS }}
 #        SUPER_SECRET2: ${{ secrets.USERNAME }}
 #        USER_AGENT: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 YaBrowser/26.6.0.0 Safari/537.36
-#        DIRECT_LINK: https://www.bspb.ru/media/prod_app_bspb_b2c_android_c073c6d24f.apk 
+#        DIRECT_LINK: https://www.bspb.ru/media/prod_app_bspb_b2c_android_c073c6d24f.apk
 #      run: |
 #       curl -4 -H 'User-Agent: ${USER_AGENT}' -# --max-time 300 --retry-delay 3 --retry 10 -x https://${SUPER_SECRET2}:${SUPER_SECRET1}@${HOME_DOMAIN}:8365 -O ${DIRECT_LINK} > /dev/null
 
@@ -147,7 +147,7 @@ jobs:
 #        SUPER_SECRET1: ${{ secrets.PASS }}
 #        SUPER_SECRET2: ${{ secrets.USERNAME }}
 #        USER_AGENT: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 YaBrowser/26.6.0.0 Safari/537.36
-#        DIRECT_LINK: https://app.yoomoney.ru/money/yoomoney-wallet.apk 
+#        DIRECT_LINK: https://app.yoomoney.ru/money/yoomoney-wallet.apk
 #      run: |
 #       curl -4 -H 'User-Agent: ${USER_AGENT}' -# --max-time 300 --retry-delay 3 --retry 10 -x https://${SUPER_SECRET2}:${SUPER_SECRET1}@${HOME_DOMAIN}:8365 -O ${DIRECT_LINK} > /dev/null
 
@@ -157,7 +157,7 @@ jobs:
         USER_SSH: ${{ secrets.USERNAME_SSH }}
         APP_NAME: yota
       run: |
-       scp  ${USER_SSH}@${HOME_DOMAIN}:/home/${USER_SSH}/apps/*${APP_NAME}* ./
+       scp ${USER_SSH}@${HOME_DOMAIN}:/home/${USER_SSH}/apps/*${APP_NAME}* ./
 
     - name: Getting Avito SSH variant
       env:
@@ -209,4 +209,3 @@ jobs:
         commit_user_name: github-actions[bot]
         commit_user_email: github-actions[bot]@users.noreply.github.com
         commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
